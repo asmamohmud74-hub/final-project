@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asma Beauty Salon</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      margin: 0;
+    }
+
+    nav {
+      background: hotpink;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: deeppink;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background: hotpink;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f8d7e8;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    #message {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <h2> Asma Salon</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME + BOOKING -->
+  <section id="home">
+    <h1>Welcome to Asma Beauty Salon</h1>
+    <p>Book your beauty service easily online!</p>
+
+    <input type="text" id="customerName" placeholder="Enter your name">
+
+    <select id="service">
+      <option value="">-- Select Service --</option>
+      <option value="20">Hair Styling - $20</option>
+      <option value="15">Makeup - $15</option>
+      <option value="10">Manicure - $10</option>
+      <option value="25">Facial Treatment - $25</option>
+       <option value="30">Henna - $</option>
+
+    </select>
+
+    <input type="date" id="bookingDate">
+
+    <button id="bookBtn">regestration now</button>
+
+    <p id="message"></p>
+
+    <h2> Booking Summary</h2>
+    <ul id="bookingList"></ul>
+
+    <h3>Total Price: $<span id="totalPrice">0</span></h3>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h1>About Us</h1>
+    <p>
+      Welcome to <b>Asma Beauty Salon</b>, where beauty meets confidence.
+      We offer professional services like hair styling, makeup,
+      manicure, and facial treatments Henna.
+    </p>
+
+    <h2> Why Choose Us?</h2>
+    <ul>
+      <li>Professional beauty experts</li>
+      <li>Affordable prices</li>
+      <li>Relaxing environment</li>
+      <li>Easy online booking</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h1>Contact Us</h1>
+
+    <p>We would love to hear from you </p>
+
+    <h3> Location MADINO:</h3>
+    <p>Mogadishu, Somalia</p>
+
+    <h3> Phone:</h3>
+    <p>+252 61 3564874</p>
+
+    <h3> Email :</h3>
+    <p>asmabeautysalon@gmail.com</p>
+
+    <h3>Opening Hours:</h3>
+    <p>Saturday - Thursday: 9AM - 8PM </p>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let bookings = [];
+    let total = 0;
+
+    const customerName = document.getElementById("customerName");
+    const service = document.getElementById("service");
+    const bookingDate = document.getElementById("bookingDate");
+    const bookBtn = document.getElementById("bookBtn");
+    const bookingList = document.getElementById("bookingList");
+    const totalPrice = document.getElementById("totalPrice");
+    const message = document.getElementById("message");
+
+    function bookService() {
+      let name = customerName.value.trim();
+      let servicePrice = service.value;
+      let serviceText = service.options[service.selectedIndex].text;
+      let date = bookingDate.value;
+
+      // Validation
+      if (name === "" || servicePrice === "" || date === "") {
+        message.style.color = "red";
+        message.textContent = " Please fill all fields correctly!";
+        return;
+      }
+
+      // Store booking
+      let booking = {
+        customer: name,
+        service: serviceText,
+        price: Number(servicePrice),
+        date: date
+      };
+
+      bookings.push(booking);
+      total += booking.price;
+
+      message.style.color = "green";
+      message.textContent = "✅ Booking successful!";
+
+      displayBookings();
+    }
+
+    function displayBookings() {
+      bookingList.innerHTML = "";
+
+      bookings.forEach((b) => {
+        let li = document.createElement("li");
+        li.textContent = '${b.customer} booked ${b.service} on ${b.date};'
+        bookingList.appendChild(li);
+      });
+
+      totalPrice.textContent = total;
+    }
+
+    // Event Handling
+    bookBtn.addEventListener("click", bookService);
+  </script>
+
+</body>
+</html>
